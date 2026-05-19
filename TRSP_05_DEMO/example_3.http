@@ -1,0 +1,38 @@
+### пример 1: параметры Cookie в FastAPI - чтение cookie ads_id
+GET http://127.0.0.1:8000/read-cookie/
+Cookie: ads_id=google_analytics_123
+
+###
+
+### пример 1.1: чтение cookie без передачи значения (вернёт None)
+GET http://127.0.0.1:8000/read-cookie/
+
+###
+
+### пример 2: доступ к файлам cookie - чтение last_visit
+GET http://127.0.0.1:8000/last-visit/
+Cookie: last_visit=2026-03-09T22:30:00
+
+###
+
+### пример 3: установка файлов cookie - обычный cookie с httponly
+GET http://127.0.0.1:8000/set-cookie/
+
+###
+
+### пример 3.1: проверка установленного cookie user_id
+GET http://127.0.0.1:8000/check-user-cookie/
+Cookie: user_id=12345
+
+###
+
+### пример 4: установка защищенного cookie с дополнительными параметрами безопасности
+GET http://127.0.0.1:8000/set-secure-cookie/
+
+###
+
+### пример 5: удаление cookie - logout с удалением токена доступа
+POST http://127.0.0.1:8000/logout/
+Cookie: example_access_token=token_value_123
+
+###

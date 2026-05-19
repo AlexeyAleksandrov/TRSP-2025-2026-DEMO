@@ -1,0 +1,26 @@
+### БЛОК 2: PostgreSQL + FastAPI без SQLAlchemy (asyncpg)
+
+### Добавить элемент в PostgreSQL
+POST http://127.0.0.1:8000/postgres/items
+Content-Type: application/json
+
+{
+  "name": "Первый элемент PostgreSQL"
+}
+
+###
+
+### Добавить еще один элемент в PostgreSQL
+POST http://127.0.0.1:8000/postgres/items
+Content-Type: application/json
+
+{
+  "name": "Второй элемент PostgreSQL"
+}
+
+###
+
+### Получить все элементы из PostgreSQL
+GET http://127.0.0.1:8000/postgres/items
+
+###

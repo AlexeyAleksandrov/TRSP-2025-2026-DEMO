@@ -1,0 +1,104 @@
+### БЛОК 5: Транзакции
+
+### Шаг 1: Добавить товары на склад
+POST http://127.0.0.1:8000/inventory/add?product_name=Ноутбук&stock=10
+
+###
+
+### Добавить еще товар на склад
+POST http://127.0.0.1:8000/inventory/add?product_name=Мышка&stock=50
+
+###
+
+### Добавить третий товар
+POST http://127.0.0.1:8000/inventory/add?product_name=Клавиатура&stock=25
+
+###
+
+### Шаг 2: Посмотреть состояние склада
+GET http://127.0.0.1:8000/inventory/
+
+###
+
+### Шаг 3: Создать заказ с использованием транзакции (успешный случай)
+POST http://127.0.0.1:8000/orders/create
+Content-Type: application/json
+
+{
+  "product_name": "Ноутбук",
+  "quantity": 2,
+  "total_price": 119999.98
+}
+
+###
+
+### Проверить, что товар уменьшился на складе (было 10, стало 8)
+GET http://127.0.0.1:8000/inventory/
+
+###
+
+### Создать еще один заказ
+POST http://127.0.0.1:8000/orders/create
+Content-Type: application/json
+
+{
+  "product_name": "Мышка",
+  "quantity": 5,
+  "total_price": 6497.50
+}
+
+###
+
+### Попытка создать заказ на несуществующий товар (транзакция откатится)
+POST http://127.0.0.1:8000/orders/create
+Content-Type: application/json
+
+{
+  "product_name": "Монитор",
+  "quantity": 1,
+  "total_price": 15000.00
+}
+
+###
+
+### Попытка заказать больше, чем есть на складе (транзакция откатится)
+POST http://127.0.0.1:8000/orders/create
+Content-Type: application/json
+
+{
+  "product_name": "Ноутбук",
+  "quantity": 100,
+  "total_price": 5999999.00
+}
+
+###
+
+### Проверить, что склад не изменился после неудачных попыток
+GET http://127.0.0.1:8000/inventory/
+
+###
+
+### Посмотреть список всех успешных заказов
+GET http://127.0.0.1:8000/orders/
+
+###
+
+### Демонстрация отката транзакции (склад НЕ изменится)
+POST http://127.0.0.1:8000/orders/rollback-demo?product_name=Клавиатура&quantity=5
+
+###
+
+### Убедиться, что количество Клавиатуры не изменилось (осталось 25)
+GET http://127.0.0.1:8000/inventory/
+
+###
+
+### Пополнить склад (добавить товар к существующему)
+POST http://127.0.0.1:8000/inventory/add?product_name=Ноутбук&stock=5
+
+###
+
+### Проверить обновленное состояние склада
+GET http://127.0.0.1:8000/inventory/
+
+###

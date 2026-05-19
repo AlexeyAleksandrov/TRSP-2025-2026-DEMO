@@ -1,0 +1,26 @@
+### БЛОК 1: SQLite + FastAPI без SQLAlchemy
+
+### Добавить элемент в SQLite
+POST http://127.0.0.1:8000/sqlite/items
+Content-Type: application/json
+
+{
+  "name": "Первый элемент SQLite"
+}
+
+###
+
+### Добавить еще один элемент
+POST http://127.0.0.1:8000/sqlite/items
+Content-Type: application/json
+
+{
+  "name": "Второй элемент SQLite"
+}
+
+###
+
+### Получить все элементы из SQLite
+GET http://127.0.0.1:8000/sqlite/items
+
+###

@@ -1,0 +1,18 @@
+### Получить JWT токен
+POST http://localhost:8000/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "adminpass"
+}
+
+### Использовать токен для доступа к /about_me
+GET http://localhost:8000/about_me
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbiIsImV4cCI6MTc3MzcwMTAwMX0.v8EYmJqWrxE-iYgNr4caPTYUmsgn1IRV6DlPwAxMGcc
+Accept: application/json
+
+### Попытка с неверным токеном
+GET http://localhost:8000/about_me
+Authorization: Bearer invalid.token.value
+Accept: application/json

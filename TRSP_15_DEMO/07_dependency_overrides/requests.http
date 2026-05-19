@@ -1,0 +1,8 @@
+### все пользователи — вернёт данные из override_get_database, не из fake_database
+GET http://localhost:8000/users/
+
+### пользователь по id — id=1 есть в переопределённой БД, id=2 уже нет
+GET http://localhost:8000/users/1
+
+### этого пользователя нет в переопределённой БД
+GET http://localhost:8000/users/2

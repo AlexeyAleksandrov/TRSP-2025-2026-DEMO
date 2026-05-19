@@ -1,0 +1,8 @@
+### главная страница
+GET http://localhost:8000/
+
+### роутер electronics
+GET http://localhost:8000/electronics/info
+
+### роутер gadgets
+GET http://localhost:8000/gadgets/info

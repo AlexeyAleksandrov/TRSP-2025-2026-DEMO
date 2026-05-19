@@ -1,0 +1,24 @@
+### обновление товара с вложенным объектом image
+PUT http://localhost:8000/items/42
+Content-Type: application/json
+
+{
+    "name": "Foo",
+    "description": "The pretender",
+    "price": 42.0,
+    "tax": 3.2,
+    "tags": ["rock", "metal", "bar"],
+    "image": {
+        "url": "http://example.com/baz.jpg",
+        "name": "The Foo live"
+    }
+}
+
+### товар без вложенного image и без опциональных полей
+PUT http://localhost:8000/items/1
+Content-Type: application/json
+
+{
+    "name": "Простой товар",
+    "price": 9.99
+}

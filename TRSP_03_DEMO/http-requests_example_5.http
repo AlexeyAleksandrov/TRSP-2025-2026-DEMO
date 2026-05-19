@@ -1,0 +1,35 @@
+### HTTP requests file for FastAPI application
+### Testing Query parameters endpoint
+
+# Get items with default parameters
+GET http://localhost:8000/items/
+
+###
+
+# Get items with custom skip and limit
+GET http://localhost:8000/items/?start=0&limit=4
+
+###
+
+# Get items with only skip parameter
+GET http://localhost:8000/items/?start=0
+
+###
+
+# Get items with only limit parameter
+GET http://localhost:8000/items/?limit=50
+
+###
+
+# Get items with boundary values
+GET http://localhost:8000/items/?start=0&limit=100
+
+###
+
+# Get items with invalid limit (should fail validation)
+GET http://localhost:8000/items/?limit=101
+
+###
+
+# Get items with negative skip (should fail validation)
+GET http://localhost:8000/items/?start=-1

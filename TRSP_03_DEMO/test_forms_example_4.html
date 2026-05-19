@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тестирование загрузки файлов FastAPI</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .form-container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        input[type="file"] {
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            background-color: #fafafa;
+        }
+        input[type="file"]:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+        button {
+            padding: 12px 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .info {
+            background-color: #e7f3ff;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #007bff;
+            margin-bottom: 15px;
+        }
+        .response {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            border-left: 4px solid #28a745;
+            white-space: pre-wrap;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <h1>Тестирование загрузки файлов FastAPI</h1>
+    
+    <div class="form-container">
+        <h2>Загрузка файла (bytes)</h2>
+        <div class="info">
+            <strong>Эндпоинт:</strong> POST /files/<br>
+            <strong>Тип:</strong> Annotated[bytes, File()]<br>
+            <strong>Описание:</strong> Загружает содержимое файла в память как bytes
+        </div>
+
+        <form action="http://127.0.0.1:8000/files/"
+              method="post"
+              enctype="multipart/form-data"
+              target="_blank">
+            <input type="file" name="file" required>
+            <button type="submit">Загрузить файл (bytes)</button>
+        </form>
+    </div>
+
+    <div class="form-container">
+        <h2>Загрузка файла (UploadFile)</h2>
+        <div class="info">
+            <strong>Эндпоинт:</strong> POST /uploadfile/<br>
+            <strong>Тип:</strong> UploadFile<br>
+            <strong>Описание:</strong> Эффективная загрузка файла с доступом к метаданным
+        </div>
+        <form action="http://127.0.0.1:8000/uploadfile/" method="post" enctype="multipart/form-data" target="_blank">
+            <input type="file" name="file" required>
+            <button type="submit">Загрузить файл (UploadFile)</button>
+        </form>
+    </div>
+
+    <div class="form-container">
+        <h2>Загрузка нескольких файлов</h2>
+        <div class="info">
+            <strong>Эндпоинт:</strong> POST /multiple-files/<br>
+            <strong>Тип:</strong> List[UploadFile]<br>
+            <strong>Описание:</strong> Загрузка нескольких файлов одновременно
+        </div>
+
+
+        <form action="http://127.0.0.1:8000/multiple-files/" method="post" enctype="multipart/form-data" target="_blank">
+            <input type="file" name="files" multiple required>
+            <button type="submit">Загрузить несколько файлов</button>
+        </form>
+
+
+    </div>
+
+    <div class="form-container">
+        <h2>Загрузка изображения</h2>
+        <div class="info">
+            <strong>Эндпоинт:</strong> POST /upload-image/<br>
+            <strong>Тип:</strong> UploadFile с валидацией<br>
+            <strong>Описание:</strong> Загрузка только JPG и PNG изображений
+        </div>
+        <form action="http://127.0.0.1:8000/upload-image/" method="post" enctype="multipart/form-data" target="_blank">
+            <input type="file" name="file" accept="image/jpeg,image/png" required>
+            <button type="submit">Загрузить изображение</button>
+        </form>
+    </div>
+
+    <div class="form-container">
+        <h2>Инструкция по использованию</h2>
+        <ol>
+            <li>Запустите FastAPI сервер командой: <code>uvicorn main:app --reload</code></li>
+            <li>Откройте эту HTML страницу в браузере</li>
+            <li>Выберите файлы для загрузки</li>
+            <li>Нажмите соответствующие кнопки отправки</li>
+            <li>Результаты откроются в новой вкладке в формате JSON</li>
+        </ol>
+        
+        <h3>Ожидаемые ответы:</h3>
+        <div class="response">
+POST /files/ → {"file_size": 1234}
+
+POST /uploadfile/ → {"filename": "example.txt"}
+
+POST /multiple-files/ → {"filenames": ["file1.txt", "file2.jpg"]}
+
+POST /upload-image/ → {"filename": "photo.jpg", "content_type": "image/jpeg"}
+или при ошибке → {"error": "Только JPG и PNG разрешены"}
+        </div>
+    </div>
+</body>
+</html>

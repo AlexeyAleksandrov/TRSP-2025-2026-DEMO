@@ -1,0 +1,37 @@
+### пример 1: работа с UUID - получение элемента по уникальному идентификатору
+GET http://127.0.0.1:8000/items/550e8400-e29b-41d4-a716-446655440000
+
+###
+
+### пример 2: работа с frozenset - передача уникальных элементов через query параметры
+GET http://127.0.0.1:8000/unique-items/?items=apple&items=banana&items=orange&items=apple
+
+###
+
+### пример 3: работа с Decimal - передача цены с высокой точностью
+GET http://127.0.0.1:8000/price/?price=99.99
+
+###
+
+### пример 4: работа с bytes - загрузка бинарных данных
+POST http://127.0.0.1:8000/upload/
+Content-Type: application/octet-stream
+
+Hello, this is binary data!
+
+###
+
+### пример 5: использование Annotated с валидацией - строка от 3 до 50 символов
+GET http://127.0.0.1:8000/items/?query=test
+
+###
+
+### пример 5.1: проверка валидации - слишком короткая строка (должна вернуть ошибку)
+GET http://127.0.0.1:8000/items/?query=ab
+
+###
+
+### пример 5.2: проверка валидации - слишком длинная строка (должна вернуть ошибку)
+GET http://127.0.0.1:8000/items/?query=this_is_a_very_long_query_string_that_exceeds_the_maximum_allowed_length
+
+###

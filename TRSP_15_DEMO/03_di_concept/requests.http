@@ -1,0 +1,5 @@
+### создать заказ через FastAPI — логгер внедряется через Depends
+POST http://localhost:8000/order?item=ноутбук
+
+### ещё один заказ
+POST http://localhost:8000/order?item=клавиатура

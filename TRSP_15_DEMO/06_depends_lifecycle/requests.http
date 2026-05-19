@@ -1,0 +1,11 @@
+### каждый запрос получает новый uuid
+GET http://localhost:8000/request/
+
+### повторный запрос — uuid будет другим
+GET http://localhost:8000/request/
+
+### конфиг — "загрузка конфига..." в консоли только при первом запросе
+GET http://localhost:8000/config/
+
+### повторный запрос — конфиг берётся из кэша, print не сработает
+GET http://localhost:8000/config/

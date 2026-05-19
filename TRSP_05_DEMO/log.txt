@@ -1,0 +1,1 @@
+notification for admin@test.com: some notification

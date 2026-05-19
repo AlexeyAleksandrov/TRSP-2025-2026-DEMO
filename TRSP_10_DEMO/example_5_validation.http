@@ -1,0 +1,110 @@
+### Блок 5: Валидация данных
+
+### 5.1 базовая валидация - успешный запрос
+POST http://localhost:8000/validation/basic
+Content-Type: application/json
+
+{
+  "name": "Laptop",
+  "price": 999.99
+}
+
+###
+
+### 5.1 базовая валидация - ошибка: отрицательная цена
+POST http://localhost:8000/validation/basic
+Content-Type: application/json
+
+{
+  "name": "Laptop",
+  "price": -100
+}
+
+###
+
+### 5.1 базовая валидация - ошибка: неправильный тип данных
+POST http://localhost:8000/validation/basic
+Content-Type: application/json
+
+{
+  "name": "Laptop",
+  "price": "expensive"
+}
+
+###
+
+### 5.2 ручная валидация - успешный запрос
+POST http://localhost:8000/validation/manual
+Content-Type: application/json
+
+{
+  "name": "Phone",
+  "price": 500
+}
+
+###
+
+### 5.2 ручная валидация - ошибка: отрицательная цена
+POST http://localhost:8000/validation/manual
+Content-Type: application/json
+
+{
+  "name": "Phone",
+  "price": -50
+}
+
+###
+
+### 5.3 валидация через Pydantic валидатор - успешный запрос
+POST http://localhost:8000/validation/validator
+Content-Type: application/json
+
+{
+  "name": "Tablet",
+  "price": 350.50
+}
+
+###
+
+### 5.3 валидация через Pydantic валидатор - ошибка: отрицательная цена
+POST http://localhost:8000/validation/validator
+Content-Type: application/json
+
+{
+  "name": "Tablet",
+  "price": -200
+}
+
+###
+
+### 5.4 валидация с телом ошибки - успешный запрос
+POST http://localhost:8000/validation/with-body
+Content-Type: application/json
+
+{
+  "title": "Towel",
+  "size": 42
+}
+
+###
+
+### 5.4 валидация с телом ошибки - ошибка: неправильный тип для size
+POST http://localhost:8000/validation/with-body
+Content-Type: application/json
+
+{
+  "title": "Towel",
+  "size": "XL"
+}
+
+###
+
+### 5.4 валидация с телом ошибки - ошибка: отсутствует обязательное поле
+POST http://localhost:8000/validation/with-body
+Content-Type: application/json
+
+{
+  "title": "Towel"
+}
+
+###

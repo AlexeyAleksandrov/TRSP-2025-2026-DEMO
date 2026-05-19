@@ -1,0 +1,12 @@
+### обычный запрос
+GET http://localhost:8000/
+
+### preflight-запрос (браузер отправляет его перед cross-origin запросом)
+OPTIONS http://localhost:8000/data
+Origin: https://example.com
+Access-Control-Request-Method: GET
+Access-Control-Request-Headers: content-type
+
+### cross-origin запрос с заголовком Origin
+GET http://localhost:8000/data
+Origin: https://example.com

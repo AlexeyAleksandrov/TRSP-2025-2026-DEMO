@@ -1,0 +1,40 @@
+### HTTP requests file for FastAPI application
+### This file contains test requests for all endpoints in main.py
+
+# Get all users
+GET http://localhost:8000/users
+
+###
+
+# Create a new user
+POST http://localhost:8000/users
+
+###
+
+# Update user by ID
+PUT http://localhost:8000/users/1
+
+###
+
+# Delete user by ID
+DELETE http://localhost:8000/users/1
+
+###
+
+# Partially update user by ID
+PATCH http://localhost:8000/users/1
+
+###
+
+# Options request to check available methods
+OPTIONS http://localhost:8000/
+
+###
+
+# Head request (response without body)
+HEAD http://localhost:8000/
+
+###
+
+# Trace request
+TRACE http://localhost:8000/

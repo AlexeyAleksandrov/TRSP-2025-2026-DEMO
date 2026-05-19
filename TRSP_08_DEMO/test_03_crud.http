@@ -1,0 +1,86 @@
+### БЛОК 3: CRUD операции (databases library)
+
+### CREATE: Создать пользователя
+POST http://127.0.0.1:8000/users/
+Content-Type: application/json
+
+{
+  "username": "john_doe",
+  "email": "john@example.com"
+}
+
+###
+
+### CREATE: Создать еще одного пользователя
+POST http://127.0.0.1:8000/users/
+Content-Type: application/json
+
+{
+  "username": "jane_smith",
+  "email": "jane@example.com"
+}
+
+###
+
+### CREATE: Создать третьего пользователя
+POST http://127.0.0.1:8000/users/
+Content-Type: application/json
+
+{
+  "username": "bob_wilson",
+  "email": "bob@example.com"
+}
+
+###
+
+### READ: Получить всех пользователей
+GET http://127.0.0.1:8000/users/
+
+###
+
+### READ: Получить пользователя по ID (замените на существующий ID)
+GET http://127.0.0.1:8000/users/1
+
+###
+
+### READ: Попытка получить несуществующего пользователя (должна вернуть 404)
+GET http://127.0.0.1:8000/users/999
+
+###
+
+### UPDATE: Обновить пользователя (замените на существующий ID)
+PUT http://127.0.0.1:8000/users/1
+Content-Type: application/json
+
+{
+  "username": "john_updated",
+  "email": "john_new@example.com"
+}
+
+###
+
+### UPDATE: Попытка обновить несуществующего пользователя (должна вернуть 404)
+PUT http://127.0.0.1:8000/users/999
+Content-Type: application/json
+
+{
+  "username": "test",
+  "email": "test@example.com"
+}
+
+###
+
+### DELETE: Удалить пользователя (замените на существующий ID)
+DELETE http://127.0.0.1:8000/users/2
+
+###
+
+### DELETE: Попытка удалить несуществующего пользователя (должна вернуть 404)
+DELETE http://127.0.0.1:8000/users/999
+
+###
+
+### READ: Проверить список после удаления
+GET http://127.0.0.1:8000/users/
+
+###

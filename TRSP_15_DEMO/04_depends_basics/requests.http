@@ -1,0 +1,11 @@
+### текущий пользователь
+GET http://localhost:8000/users/me
+
+### все пользователи
+GET http://localhost:8000/users/
+
+### пользователь по id
+GET http://localhost:8000/users/1
+
+### несуществующий пользователь
+GET http://localhost:8000/users/99

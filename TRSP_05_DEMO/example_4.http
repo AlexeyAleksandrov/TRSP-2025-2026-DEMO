@@ -1,0 +1,54 @@
+### пример 1: заголовки запросов - чтение User-Agent через Annotated
+GET http://127.0.0.1:8000/read-headers/
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0.0.0
+
+###
+
+### пример 1.1: заголовки запросов - без передачи User-Agent (вернёт None)
+GET http://127.0.0.1:8000/read-headers/
+
+###
+
+### пример 2: автоматическое преобразование - snake_case в kebab-case
+GET http://127.0.0.1:8000/headers-conversion/
+User-Agent: PostmanRuntime/7.36.0
+
+###
+
+### пример 2.1: отключение автоматического преобразования
+GET http://127.0.0.1:8000/headers-no-conversion/
+user_agent: CustomAgent/1.0
+
+###
+
+### пример 3: повторяющиеся заголовки - несколько значений X-Token
+### примечание: HTTP-клиент PyCharm отправит только последнее значение (baz)
+### для полноценного тестирования нужно использовать браузер с расширением или Postman
+GET http://127.0.0.1:8000/duplicate-headers/
+X-Token: foo
+X-Token: bar
+X-Token: baz
+
+###
+
+### пример 3.1: повторяющиеся заголовки - одно значение
+GET http://127.0.0.1:8000/duplicate-headers/
+X-Token: single-token
+
+###
+
+### пример 4: доступ к заголовкам запроса - обязательный User-Agent
+GET http://127.0.0.1:8000/get-user-agent/
+User-Agent: PyCharm HTTP Client/2024.1
+
+###
+
+### пример 5: установка заголовков ответа через конструктор Response
+GET http://127.0.0.1:8000/set-response-header/
+
+###
+
+### пример 6: установка заголовков ответа через атрибут headers
+GET http://127.0.0.1:8000/set-header-attribute/
+
+###

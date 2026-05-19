@@ -1,0 +1,26 @@
+### Блок 2: Логирование
+
+### логирование уровня DEBUG
+GET http://localhost:8000/logging/debug
+
+###
+
+### логирование уровня INFO
+GET http://localhost:8000/logging/info
+
+###
+
+### логирование уровня WARNING
+GET http://localhost:8000/logging/warning
+
+###
+
+### логирование уровня ERROR
+GET http://localhost:8000/logging/error
+
+###
+
+### логирование уровня CRITICAL
+GET http://localhost:8000/logging/critical
+
+###

@@ -1,0 +1,5 @@
+### обычный запрос — посмотрите в консоли порядок print-ов и заголовок X-Process-Time в ответе
+GET http://localhost:8000/
+
+### медленный эндпоинт — X-Process-Time будет около 0.5 секунды
+GET http://localhost:8000/slow
